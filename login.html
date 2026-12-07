@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Log In — Daily Productivity Log</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=3" />
+  <script type="module" src="js/theme.js"></script>
+</head>
+<body>
+  <div class="auth-page">
+    <div class="auth-top-bar">
+      <a href="index.html" class="brand">
+        <span class="brand-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="4" y="3" width="16" height="18" rx="3" stroke="currentColor" stroke-width="2"/><path d="M8 9h8M8 13h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="15.5" cy="15.5" r="2.5" fill="#93c5fd"/></svg>
+        </span>
+        <span>Daily Productivity Log</span>
+      </a>
+      <button class="btn btn-ghost btn-icon" data-theme-toggle type="button" aria-label="Toggle theme"></button>
+    </div>
+
+    <div class="auth-card">
+      <div class="auth-header">
+        <h1 class="auth-title">Welcome back</h1>
+        <p class="text-secondary" style="font-size: 0.92rem;">Log in to view your focus sessions and productivity reports.</p>
+      </div>
+
+      <div id="auth-alert" class="alert alert-error hidden" role="alert"></div>
+
+      <form id="login-form" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="login-email">Email Address</label>
+          <input
+            id="login-email"
+            type="email"
+            class="form-control"
+            placeholder="you@university.edu"
+            autocomplete="email"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="login-password">Password</label>
+          <input
+            id="login-password"
+            type="password"
+            class="form-control"
+            placeholder="Enter your password"
+            autocomplete="current-password"
+            required
+          />
+        </div>
+
+        <button id="login-submit-btn" type="submit" class="btn btn-primary" style="width: 100%; margin-top: 6px;">
+          Log In
+        </button>
+      </form>
+
+      <div class="auth-footer">
+        Don't have an account? <a href="signup.html">Create one</a>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initLoginPage } from "./js/auth.js";
+    initLoginPage();
+  </script>
+</body>
+</html>

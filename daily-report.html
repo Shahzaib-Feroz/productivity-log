@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Productivity — Daily Productivity Log</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=4" />
+  <script type="module" src="js/theme.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div id="page-loader" class="page-loader">
+    <span class="spinner"></span>
+    <span class="text-secondary" style="font-size: 0.9rem;">Loading daily report...</span>
+  </div>
+
+  <div class="app-shell">
+    <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <a href="dashboard.html" class="brand">
+          <span class="brand-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="4" y="3" width="16" height="18" rx="3" stroke="currentColor" stroke-width="2"/><path d="M8 9h8M8 13h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="15.5" cy="15.5" r="2.5" fill="#93c5fd"/></svg>
+          </span>
+          <span>Productivity Log</span>
+        </a>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Workspace</div>
+        <a href="dashboard.html" class="nav-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+          Dashboard
+        </a>
+        <a href="sessions.html" class="nav-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          Sessions &amp; History
+        </a>
+
+        <div class="nav-section-label">Analytics</div>
+        <a href="daily-report.html" class="nav-link active">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+          Daily Productivity
+        </a>
+        <a href="weekly-report.html" class="nav-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" x2="18" y1="20" y2="10"/><line x1="12" x2="12" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="14"/></svg>
+          Weekly Productivity
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-profile-box">
+          <div id="sidebar-user-avatar" class="user-avatar">U</div>
+          <div class="user-info">
+            <div id="sidebar-user-name" class="user-name">Loading...</div>
+            <div id="sidebar-user-email" class="user-email">...</div>
+          </div>
+        </div>
+        <button id="logout-btn" class="btn btn-ghost" style="width: 100%; justify-content: flex-start; color: var(--danger);" type="button">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+          Log Out
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="mobile-menu-btn" class="btn btn-ghost btn-icon mobile-menu-btn" type="button" aria-label="Open menu">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" x2="21" y1="6" y2="6"/><line x1="3" x2="21" y1="12" y2="12"/><line x1="3" x2="21" y1="18" y2="18"/></svg>
+          </button>
+          <h1 class="page-title">Daily Productivity</h1>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-ghost btn-icon" data-theme-toggle type="button" aria-label="Toggle theme"></button>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <!-- Date Selector Card -->
+        <section class="card" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;">
+          <div>
+            <div class="text-muted" style="font-size: 0.82rem;">Selected Date</div>
+            <h2 id="daily-selected-label" style="font-size: 1.2rem; font-weight: 700;">Today</h2>
+          </div>
+
+          <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+            <button id="daily-prev-btn" class="btn btn-secondary btn-sm" type="button">&larr; Prev Day</button>
+            <input id="daily-date-picker" type="date" class="form-control" style="width: auto;" />
+            <button id="daily-next-btn" class="btn btn-secondary btn-sm" type="button">Next Day &rarr;</button>
+            <button id="daily-today-btn" class="btn btn-primary btn-sm" type="button">Today</button>
+          </div>
+        </section>
+
+        <!-- Daily Summary Stats -->
+        <section class="stats-grid" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
+          <div class="stat-card">
+            <div class="stat-top">
+              <span class="stat-label">Total Focus Time</span>
+              <span class="stat-icon indigo">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </span>
+            </div>
+            <div id="daily-total-time" class="stat-value">0m</div>
+            <div class="stat-foot">Total logged for this day</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-top">
+              <span class="stat-label">Number of Sessions</span>
+              <span class="stat-icon emerald">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              </span>
+            </div>
+            <div id="daily-session-count" class="stat-value">0</div>
+            <div class="stat-foot">Completed sessions</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-top">
+              <span class="stat-label">Top Category</span>
+              <span class="stat-icon amber">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </span>
+            </div>
+            <div id="daily-top-category" class="stat-value">—</div>
+            <div class="stat-foot">Most time spent</div>
+          </div>
+        </section>
+
+        <!-- Daily Chart -->
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Daily Productivity Chart</h2>
+              <p class="card-subtitle">Focus minutes grouped by activity category</p>
+            </div>
+          </div>
+          <div class="chart-container">
+            <canvas id="daily-report-chart"></canvas>
+            <div id="daily-chart-empty" class="empty-state hidden" style="padding-top: 70px;">
+              <h3>No activity on this date</h3>
+              <p>Select another date or record a new focus session.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Sessions for Selected Date -->
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Sessions on Selected Date</h2>
+              <p class="card-subtitle">Detailed log for this day</p>
+            </div>
+            <a href="sessions.html" class="btn btn-secondary btn-sm">Manage Sessions</a>
+          </div>
+
+          <div id="daily-table-wrap" class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Title &amp; Notes</th>
+                  <th>Category</th>
+                  <th>Time</th>
+                  <th>Duration</th>
+                </tr>
+              </thead>
+              <tbody id="daily-sessions-body"></tbody>
+            </table>
+          </div>
+
+          <div id="daily-list-empty" class="empty-state hidden">
+            <h3>No sessions recorded for this date</h3>
+            <p>Choose another date above or head to Sessions &amp; History to log one.</p>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Logout Confirmation Modal -->
+  <div id="logout-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h2 class="modal-title">Log Out?</h2>
+      </div>
+      <p class="text-secondary" style="font-size: 0.925rem;">Are you sure you want to log out of your Daily Productivity Log account?</p>
+      <div class="modal-footer">
+        <button id="cancel-logout-btn" class="btn btn-secondary" type="button">Cancel</button>
+        <button id="confirm-logout-btn" class="btn btn-danger" type="button">Log Out</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initDailyReportPage } from "./js/reports.js";
+    initDailyReportPage();
+  </script>
+</body>
+</html>

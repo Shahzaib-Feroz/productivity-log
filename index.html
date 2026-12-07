@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Productivity Log</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=3" />
+  <script type="module" src="js/theme.js"></script>
+</head>
+<body>
+  <header class="landing-nav">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="4" y="3" width="16" height="18" rx="3" stroke="currentColor" stroke-width="2"/><path d="M8 9h8M8 13h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="15.5" cy="15.5" r="2.5" fill="#93c5fd"/></svg>
+        </span>
+        <span>Daily Productivity Log</span>
+      </a>
+
+      <div class="nav-actions">
+        <button class="btn btn-ghost btn-icon" data-theme-toggle type="button" aria-label="Toggle theme"></button>
+        <a href="login.html" class="btn btn-secondary">Log In</a>
+        <a href="signup.html" class="btn btn-primary">Sign Up</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <h1 class="hero-title">Record Focus Sessions and Track Daily &amp; Weekly Totals</h1>
+        <p class="hero-subtitle">
+          A simple web application to log study and work sessions, run a focus timer, and review daily and weekly productivity charts using Firebase.
+        </p>
+
+        <div class="hero-cta">
+          <a href="signup.html" class="btn btn-primary btn-lg">Get Started</a>
+          <a href="login.html" class="btn btn-secondary btn-lg">Log In</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="features-section" style="padding-top: 24px;">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Application Features</h2>
+          <p class="text-secondary">Everything needed to record, organize, and review your focus hours.</p>
+        </div>
+
+        <div class="features-grid">
+          <div class="card card-hover">
+            <div class="feature-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <h3 class="feature-title">Focus Timer</h3>
+            <p class="feature-desc">Start, pause, resume, and stop sessions. Elapsed time stays accurate even when switching tabs or reloading.</p>
+          </div>
+
+          <div class="card card-hover">
+            <div class="feature-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            </div>
+            <h3 class="feature-title">Manual Session Logging</h3>
+            <p class="feature-desc">Add study, programming, reading, or assignment sessions with automatic duration calculation and time validation.</p>
+          </div>
+
+          <div class="card card-hover">
+            <div class="feature-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            </div>
+            <h3 class="feature-title">Daily &amp; Weekly Reports</h3>
+            <p class="feature-desc">View daily totals by category and Monday-to-Sunday weekly summaries with interactive Chart.js graphs.</p>
+          </div>
+
+          <div class="card card-hover">
+            <div class="feature-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            </div>
+            <h3 class="feature-title">Search, Filter &amp; Edit</h3>
+            <p class="feature-desc">Search session history by title or notes, filter by category or date, and edit or delete entries in Cloud Firestore.</p>
+          </div>
+
+          <div class="card card-hover">
+            <div class="feature-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <h3 class="feature-title">User Authentication</h3>
+            <p class="feature-desc">Each account is secured with Firebase Authentication and Firestore Security Rules so records remain private.</p>
+          </div>
+
+          <div class="card card-hover">
+            <div class="feature-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            </div>
+            <h3 class="feature-title">Light &amp; Dark Theme</h3>
+            <p class="feature-desc">Clean light interface by default with an optional dark mode toggle across desktop and mobile screens.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="landing-footer">
+    <div class="container">
+      Daily Productivity Log &mdash; Software Engineering Project
+    </div>
+  </footer>
+</body>
+</html>

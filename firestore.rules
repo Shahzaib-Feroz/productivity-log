@@ -1,0 +1,62 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper: Check that the user is signed in
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // Helper: Validate focus session fields on create/update
+    function isValidFocusSession(data) {
+      return data.keys().hasAll([
+          'userId', 'title', 'category', 'date',
+          'startTime', 'endTime', 'durationMinutes'
+        ])
+        && data.userId is string
+        && data.title is string
+        && data.title.size() > 0
+        && data.title.size() <= 150
+        && data.category in ['Study', 'Programming', 'Reading', 'Assignment', 'Work', 'Other']
+        && data.date is string
+        && data.date.matches('^\\d{4}-\\d{2}-\\d{2}$')
+        && data.startTime is string
+        && data.endTime is string
+        && (data.durationMinutes is int || data.durationMinutes is float)
+        && data.durationMinutes > 0
+        && data.durationMinutes <= 1440;
+    }
+
+    // User profile documents: users/{userId}
+    match /users/{userId} {
+      allow read: if isSignedIn() && request.auth.uid == userId;
+      allow create, update: if isSignedIn()
+        && request.auth.uid == userId
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 2
+        && request.resource.data.email is string;
+      allow delete: if false;
+    }
+
+    // Focus sessions: focusSessions/{sessionId}
+    match /focusSessions/{sessionId} {
+      allow read: if isSignedIn() && resource.data.userId == request.auth.uid;
+
+      allow create: if isSignedIn()
+        && request.resource.data.userId == request.auth.uid
+        && isValidFocusSession(request.resource.data);
+
+      allow update: if isSignedIn()
+        && resource.data.userId == request.auth.uid
+        && request.resource.data.userId == request.auth.uid
+        && isValidFocusSession(request.resource.data);
+
+      allow delete: if isSignedIn() && resource.data.userId == request.auth.uid;
+    }
+
+    // Deny all other paths by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

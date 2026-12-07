@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — Daily Productivity Log</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=4" />
+  <script type="module" src="js/theme.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <!-- Page Loader (hidden once auth resolves) -->
+  <div id="page-loader" class="page-loader">
+    <span class="spinner"></span>
+    <span class="text-secondary" style="font-size: 0.9rem;">Loading your workspace...</span>
+  </div>
+
+  <div class="app-shell">
+    <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <a href="dashboard.html" class="brand">
+          <span class="brand-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="4" y="3" width="16" height="18" rx="3" stroke="currentColor" stroke-width="2"/><path d="M8 9h8M8 13h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="15.5" cy="15.5" r="2.5" fill="#93c5fd"/></svg>
+          </span>
+          <span>Productivity Log</span>
+        </a>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Workspace</div>
+        <a href="dashboard.html" class="nav-link active">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+          Dashboard
+        </a>
+        <a href="sessions.html" class="nav-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          Sessions &amp; History
+        </a>
+
+        <div class="nav-section-label">Analytics</div>
+        <a href="daily-report.html" class="nav-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+          Daily Productivity
+        </a>
+        <a href="weekly-report.html" class="nav-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" x2="18" y1="20" y2="10"/><line x1="12" x2="12" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="14"/></svg>
+          Weekly Productivity
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-profile-box">
+          <div id="sidebar-user-avatar" class="user-avatar">U</div>
+          <div class="user-info">
+            <div id="sidebar-user-name" class="user-name">Loading...</div>
+            <div id="sidebar-user-email" class="user-email">...</div>
+          </div>
+        </div>
+        <button id="logout-btn" class="btn btn-ghost" style="width: 100%; justify-content: flex-start; color: var(--danger);" type="button">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+          Log Out
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="mobile-menu-btn" class="btn btn-ghost btn-icon mobile-menu-btn" type="button" aria-label="Open menu">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" x2="21" y1="6" y2="6"/><line x1="3" x2="21" y1="12" y2="12"/><line x1="3" x2="21" y1="18" y2="18"/></svg>
+          </button>
+          <h1 class="page-title">Dashboard</h1>
+        </div>
+
+        <div class="topbar-actions">
+          <button class="btn btn-ghost btn-icon" data-theme-toggle type="button" aria-label="Toggle theme"></button>
+          <button id="quick-add-btn" class="btn btn-primary" type="button">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" x2="12" y1="5" y2="19"/><line x1="5" x2="19" y1="12" y2="12"/></svg>
+            Add Session
+          </button>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <!-- Focus Timer Section -->
+        <section class="timer-card" aria-label="Focus Timer">
+          <div class="timer-top-row">
+            <div class="timer-heading">
+              <h2 class="card-title">Focus Timer</h2>
+              <div id="timer-status-pill" class="timer-status-pill">
+                <span class="pulse-dot"></span>
+                <span id="timer-status-text">Ready</span>
+              </div>
+            </div>
+            <div style="text-align: right;">
+              <div id="timer-display" class="timer-display">00:00:00</div>
+            </div>
+          </div>
+
+          <div class="timer-input-row">
+            <div>
+              <label class="sr-only" for="timer-title">Session Title</label>
+              <input
+                id="timer-title"
+                type="text"
+                class="form-control"
+                placeholder="What are you focusing on? (e.g., Algorithms Study)"
+              />
+            </div>
+            <div>
+              <label class="sr-only" for="timer-category">Category</label>
+              <select id="timer-category" class="form-control">
+                <option value="Study">Study</option>
+                <option value="Programming">Programming</option>
+                <option value="Reading">Reading</option>
+                <option value="Assignment">Assignment</option>
+                <option value="Work">Work</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="timer-controls" style="margin-top: 0;">
+              <button id="timer-start-btn" class="btn btn-primary" type="button">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+                Start Focus
+              </button>
+              <button id="timer-pause-btn" class="btn btn-warning hidden" type="button">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/></svg>
+                Pause
+              </button>
+              <button id="timer-resume-btn" class="btn btn-primary hidden" type="button">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+                Resume
+              </button>
+              <button id="timer-stop-btn" class="btn btn-success hidden" type="button">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                Stop &amp; Save
+              </button>
+              <button id="timer-reset-btn" class="btn btn-secondary hidden" type="button">Reset</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Key Statistics -->
+        <section class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-top">
+              <span class="stat-label">Today's Focus Time</span>
+              <span class="stat-icon indigo">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </span>
+            </div>
+            <div id="stat-today-time" class="stat-value">0m</div>
+            <div class="stat-foot">Recorded today</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-top">
+              <span class="stat-label">Sessions Today</span>
+              <span class="stat-icon emerald">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              </span>
+            </div>
+            <div id="stat-today-count" class="stat-value">0</div>
+            <div class="stat-foot">Completed focus blocks</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-top">
+              <span class="stat-label">This Week's Total</span>
+              <span class="stat-icon blue">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+              </span>
+            </div>
+            <div id="stat-week-time" class="stat-value">0m</div>
+            <div class="stat-foot">Monday – Sunday</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-top">
+              <span class="stat-label">Daily Average (Week)</span>
+              <span class="stat-icon amber">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" x2="18" y1="20" y2="10"/><line x1="12" x2="12" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="14"/></svg>
+              </span>
+            </div>
+            <div id="stat-avg-time" class="stat-value">0m</div>
+            <div class="stat-foot">Weekly total &divide; 7 days</div>
+          </div>
+        </section>
+
+        <!-- Charts Grid -->
+        <section class="charts-grid">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Today's Productivity by Category</h2>
+                <p class="card-subtitle">Breakdown of focus minutes recorded today</p>
+              </div>
+              <a href="daily-report.html" class="btn btn-ghost btn-sm">Details</a>
+            </div>
+            <div class="chart-container">
+              <canvas id="daily-chart"></canvas>
+              <div id="daily-chart-empty" class="empty-state hidden" style="padding-top: 70px;">
+                <h3>No sessions today yet</h3>
+                <p>Start the focus timer or add a session to see today's breakdown.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Weekly Productivity (Mon – Sun)</h2>
+                <p class="card-subtitle">Daily focus totals for the current week</p>
+              </div>
+              <a href="weekly-report.html" class="btn btn-ghost btn-sm">Full Report</a>
+            </div>
+            <div class="chart-container">
+              <canvas id="weekly-chart"></canvas>
+            </div>
+          </div>
+        </section>
+
+        <!-- Recent Focus Sessions -->
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Recent Focus Sessions</h2>
+              <p class="card-subtitle">Your 5 most recent logged activities</p>
+            </div>
+            <a href="sessions.html" class="btn btn-secondary btn-sm">View All</a>
+          </div>
+
+          <div id="recent-sessions-table-wrap" class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Session</th>
+                  <th>Category</th>
+                  <th>Date</th>
+                  <th>Time</th>
+                  <th>Duration</th>
+                </tr>
+              </thead>
+              <tbody id="recent-sessions-body"></tbody>
+            </table>
+          </div>
+
+          <div id="recent-sessions-empty" class="empty-state hidden">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <h3>No focus sessions recorded</h3>
+            <p>Use the Focus Timer above or click "Add Session" to log your first productivity block.</p>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Quick Add Session Modal -->
+  <div id="quick-add-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="qa-modal-title">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="qa-modal-title" class="modal-title">Add Focus Session</h2>
+        <button id="close-quick-add-btn" class="btn btn-ghost btn-icon" type="button" aria-label="Close">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" x2="6" y1="6" y2="18"/><line x1="6" x2="18" y1="6" y2="18"/></svg>
+        </button>
+      </div>
+
+      <form id="quick-add-form">
+        <div class="form-group">
+          <label class="form-label" for="qa-title">Session Title *</label>
+          <input id="qa-title" type="text" class="form-control" placeholder="e.g., Database Normalization Practice" required />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="qa-category">Category *</label>
+            <select id="qa-category" class="form-control">
+              <option value="Study">Study</option>
+              <option value="Programming">Programming</option>
+              <option value="Reading">Reading</option>
+              <option value="Assignment">Assignment</option>
+              <option value="Work">Work</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="qa-date">Date *</label>
+            <input id="qa-date" type="date" class="form-control" required />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="qa-start">Start Time *</label>
+            <input id="qa-start" type="time" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="qa-end">End Time *</label>
+            <input id="qa-end" type="time" class="form-control" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <div id="qa-duration-preview" class="duration-preview">Duration: 1h (60 min)</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="qa-notes">Notes (Optional)</label>
+          <textarea id="qa-notes" class="form-control" placeholder="What did you accomplish?"></textarea>
+        </div>
+
+        <div class="modal-footer">
+          <button id="cancel-quick-add-btn" class="btn btn-secondary" type="button">Cancel</button>
+          <button id="qa-submit-btn" class="btn btn-primary" type="submit">Save Session</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Logout Confirmation Modal -->
+  <div id="logout-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h2 class="modal-title">Log Out?</h2>
+      </div>
+      <p class="text-secondary" style="font-size: 0.925rem;">Are you sure you want to log out of your Daily Productivity Log account?</p>
+      <div class="modal-footer">
+        <button id="cancel-logout-btn" class="btn btn-secondary" type="button">Cancel</button>
+        <button id="confirm-logout-btn" class="btn btn-danger" type="button">Log Out</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/dashboard.js"></script>
+</body>
+</html>
